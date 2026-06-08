@@ -1,0 +1,20 @@
+# secrets
+kalshi.key
+*.key
+.env
+
+# runtime
+data/
+*.db
+*.db-*
+*.log
+
+# build artifacts
+bin/
+autobet-v3
+masobot
+
+# editor
+.vscode/
+.idea/
+*.swp

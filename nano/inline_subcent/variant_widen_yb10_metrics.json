@@ -1,0 +1,18 @@
+{
+  "tp": 1133,
+  "fp": 40,
+  "fn": 582,
+  "tn": 114,
+  "errors": 0,
+  "precision": 0.9658994032395567,
+  "recall": 0.6606413994169096,
+  "f1": 0.7846260387811634,
+  "fires": 1173,
+  "fire_rate": 0.6276083467094703,
+  "hit_rate_when_fire": 0.9658994032395567,
+  "candidate_name": "widen_yb10",
+  "candidate_version": 1,
+  "dataset_n": 1869,
+  "dataset_pos": 1715,
+  "dataset_neg": 154
+}

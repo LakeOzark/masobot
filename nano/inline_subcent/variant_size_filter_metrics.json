@@ -1,0 +1,18 @@
+{
+  "tp": 554,
+  "fp": 20,
+  "fn": 1161,
+  "tn": 134,
+  "errors": 0,
+  "precision": 0.9651567944250871,
+  "recall": 0.3230320699708455,
+  "f1": 0.4840541721275667,
+  "fires": 574,
+  "fire_rate": 0.30711610486891383,
+  "hit_rate_when_fire": 0.9651567944250871,
+  "candidate_name": "size_filter",
+  "candidate_version": 1,
+  "dataset_n": 1869,
+  "dataset_pos": 1715,
+  "dataset_neg": 154
+}

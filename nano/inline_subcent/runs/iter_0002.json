@@ -1,0 +1,15 @@
+{
+  "name": "churn_filtered_ask_v2",
+  "version": 2,
+  "rules": [
+    "delta >= 5",
+    "delta <= 50",
+    "price >= 0.001",
+    "price <= 0.10",
+    "sl >= 1",
+    "sl <= 120",
+    "(side == 'no' and yb <= 0.10) or (side == 'yes' and yb >= 0.90)",
+    "cancel_vol_5s > 0"
+  ],
+  "hypothesis": "Adding cancel_vol_5s and a delta ceiling filters out static bid walls, while relaxing price and yb constraints increases recall to improve F1."
+}

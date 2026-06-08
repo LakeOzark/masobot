@@ -1,0 +1,277 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'>
+<title>Pattern L sl-cap scan — per coin</title>
+<style>
+body{margin:0;padding:24px;background:#0d1117;color:#e6edf3;font-family:-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.5}
+h1{margin:0 0 6px;font-size:22px}
+.sub{color:#8b949e;font-size:13px;margin-bottom:24px}
+h2{font-size:16px;margin:28px 0 10px;border-bottom:1px solid #30363d;padding-bottom:6px}
+.coin-card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 18px;margin-bottom:16px}
+.coin-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.coin-name{font-size:20px;font-weight:700}
+.stat{font-family:monospace;color:#8b949e;font-size:13px}
+.recommend{margin:8px 0;padding:6px 10px;background:#0d2818;border-left:3px solid #3fb950;border-radius:4px;font-size:13px}
+.recommend.zero{background:#162b46;border-left-color:#58a6ff}
+.recommend.warn{background:#3d1c1c;border-left-color:#f85149}
+table{border-collapse:collapse;width:100%;font-size:12px;font-family:monospace;margin-top:8px}
+th,td{text-align:right;padding:4px 8px;border-bottom:1px solid #21262d}
+th{color:#8b949e;font-weight:500;background:#0d1117;font-size:11px}
+td:first-child,th:first-child{text-align:left}
+tr.peak td{background:rgba(63,185,80,0.10);font-weight:700}
+tr.current td{background:rgba(88,166,255,0.10)}
+tr:hover td{background:#1c2128}
+.green{color:#3fb950}.red{color:#f85149}.yellow{color:#d29922}.blue{color:#58a6ff}
+.losses{font-family:monospace;font-size:12px;color:#8b949e;margin-top:6px}
+.legend{margin-top:16px;font-size:11px;color:#8b949e;font-family:monospace}
+.chart-wrap{height:140px;margin-top:8px;position:relative}
+canvas{display:block}
+</style></head><body>
+<h1>Pattern L slMaxSecs scan — per coin</h1>
+<div class='sub'>Live pattern_l fires only. Caps 40s through 100s. Highlighted row = data-optimal pnl. Blue row = current default (100s).</div>
+
+<h2>Per-coin best caps</h2><div class='coin-card'>
+<table><thead><tr><th>coin</th><th>total fires</th><th>W</th><th>L</th><th>total pnl</th><th>best cap</th><th>best pnl</th><th>max cap with 0 losses</th></tr></thead><tbody>
+<tr><td><strong>BTC</strong></td><td>351</td><td>38</td><td>5</td><td class='red'>$-11.84</td><td><strong>75s</strong></td><td class='green'>$+0.80</td><td class='blue'>77s</td></tr>
+<tr><td><strong>ETH</strong></td><td>324</td><td>30</td><td>1</td><td class='green'>$+0.62</td><td><strong>98s</strong></td><td class='green'>$+0.25</td><td class='blue'>70s</td></tr>
+<tr><td><strong>SOL</strong></td><td>314</td><td>28</td><td>2</td><td class='red'>$-1.12</td><td><strong>93s</strong></td><td class='green'>$+0.21</td><td class='blue'>99s</td></tr>
+<tr><td><strong>XRP</strong></td><td>73</td><td>46</td><td>2</td><td class='green'>$+1.46</td><td><strong>99s</strong></td><td class='green'>$+1.07</td><td class='blue'>62s</td></tr>
+<tr><td><strong>DOGE</strong></td><td>70</td><td>39</td><td>1</td><td class='green'>$+3.53</td><td><strong>100s</strong></td><td class='green'>$+2.98</td><td class='blue'>100s</td></tr>
+<tr><td><strong>BNB</strong></td><td>43</td><td>26</td><td>1</td><td class='red'>$-1.34</td><td><strong>100s</strong></td><td class='green'>$+0.39</td><td class='blue'>100s</td></tr>
+<tr><td><strong>HYPE</strong></td><td>107</td><td>58</td><td>2</td><td class='green'>$+3.45</td><td><strong>90s</strong></td><td class='green'>$+2.67</td><td class='blue'>92s</td></tr>
+</tbody></table></div>
+<h2>Detail per coin</h2>
+<div class='coin-card'>
+<div class='coin-header'>
+  <div class='coin-name'>BTC</div>
+  <div class='stat'>351 fires · 38W/5L · total <span class='red'>$-11.84</span></div>
+</div>
+<div class='recommend'>Best cap: <strong>75s</strong> → $+0.80 (12W/0L on 163 fires)</div>
+<div class='recommend zero'>Max cap with ZERO losses: <strong>77s</strong></div>
+<div class='losses'>Losses (&gt;$0.10): sl=78s $-1.59 · sl=83s $-2.72 · sl=101s $-9.44</div>
+<div class='chart-wrap'><canvas id='c_BTC' data-series='[{"cap": 40, "n": 136, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 41, "n": 136, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 42, "n": 136, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 43, "n": 136, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 44, "n": 140, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 45, "n": 140, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 46, "n": 141, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 47, "n": 141, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 48, "n": 141, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 49, "n": 141, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 50, "n": 142, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 51, "n": 144, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 52, "n": 144, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 53, "n": 144, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 54, "n": 144, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 55, "n": 147, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 56, "n": 147, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 57, "n": 147, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 58, "n": 147, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 59, "n": 151, "w": 7, "l": 0, "pnl": 0.2}, {"cap": 60, "n": 155, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 61, "n": 155, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 62, "n": 156, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 63, "n": 156, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 64, "n": 157, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 65, "n": 157, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 66, "n": 157, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 67, "n": 157, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 68, "n": 157, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 69, "n": 157, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 70, "n": 157, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 71, "n": 158, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 72, "n": 159, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 73, "n": 160, "w": 9, "l": 0, "pnl": 0.24}, {"cap": 74, "n": 162, "w": 11, "l": 0, "pnl": 0.78}, {"cap": 75, "n": 163, "w": 12, "l": 0, "pnl": 0.8}, {"cap": 76, "n": 163, "w": 12, "l": 0, "pnl": 0.8}, {"cap": 77, "n": 165, "w": 12, "l": 0, "pnl": 0.8}, {"cap": 78, "n": 166, "w": 12, "l": 1, "pnl": -0.79}, {"cap": 79, "n": 166, "w": 12, "l": 1, "pnl": -0.79}, {"cap": 80, "n": 168, "w": 12, "l": 1, "pnl": -0.79}, {"cap": 81, "n": 168, "w": 12, "l": 1, "pnl": -0.79}, {"cap": 82, "n": 169, "w": 12, "l": 1, "pnl": -0.79}, {"cap": 83, "n": 171, "w": 12, "l": 2, "pnl": -3.51}, {"cap": 84, "n": 173, "w": 13, "l": 2, "pnl": -3.47}, {"cap": 85, "n": 173, "w": 13, "l": 2, "pnl": -3.47}, {"cap": 86, "n": 173, "w": 13, "l": 2, "pnl": -3.47}, {"cap": 87, "n": 173, "w": 13, "l": 2, "pnl": -3.47}, {"cap": 88, "n": 176, "w": 14, "l": 2, "pnl": -3.41}, {"cap": 89, "n": 181, "w": 17, "l": 2, "pnl": -3.29}, {"cap": 90, "n": 183, "w": 17, "l": 2, "pnl": -3.29}, {"cap": 91, "n": 184, "w": 17, "l": 2, "pnl": -3.29}, {"cap": 92, "n": 189, "w": 19, "l": 2, "pnl": -3.18}, {"cap": 93, "n": 192, "w": 19, "l": 2, "pnl": -3.18}, {"cap": 94, "n": 197, "w": 19, "l": 2, "pnl": -3.18}, {"cap": 95, "n": 198, "w": 19, "l": 2, "pnl": -3.18}, {"cap": 96, "n": 200, "w": 20, "l": 2, "pnl": -3.1}, {"cap": 97, "n": 200, "w": 20, "l": 2, "pnl": -3.1}, {"cap": 98, "n": 201, "w": 20, "l": 2, "pnl": -3.1}, {"cap": 99, "n": 203, "w": 21, "l": 2, "pnl": -3.05}, {"cap": 100, "n": 207, "w": 23, "l": 2, "pnl": -3.0}]'></canvas></div>
+<table><thead><tr><th>cap (s)</th><th>fires kept</th><th>W</th><th>L</th><th>pnl</th></tr></thead><tbody>
+<tr class=''><td>40</td><td>136</td><td>6</td><td>0</td><td class='green'>$+0.19</td></tr>
+<tr class=''><td>45</td><td>140</td><td>6</td><td>0</td><td class='green'>$+0.19</td></tr>
+<tr class=''><td>50</td><td>142</td><td>6</td><td>0</td><td class='green'>$+0.19</td></tr>
+<tr class=''><td>55</td><td>147</td><td>6</td><td>0</td><td class='green'>$+0.19</td></tr>
+<tr class=''><td>60</td><td>155</td><td>9</td><td>0</td><td class='green'>$+0.24</td></tr>
+<tr class=''><td>65</td><td>157</td><td>9</td><td>0</td><td class='green'>$+0.24</td></tr>
+<tr class=''><td>70</td><td>157</td><td>9</td><td>0</td><td class='green'>$+0.24</td></tr>
+<tr class='peak'><td>75</td><td>163</td><td>12</td><td>0</td><td class='green'>$+0.80</td></tr>
+<tr class=''><td>77</td><td>165</td><td>12</td><td>0</td><td class='green'>$+0.80</td></tr>
+<tr class=''><td>80</td><td>168</td><td>12</td><td>1</td><td class='red'>$-0.79</td></tr>
+<tr class=''><td>85</td><td>173</td><td>13</td><td>2</td><td class='red'>$-3.47</td></tr>
+<tr class=''><td>90</td><td>183</td><td>17</td><td>2</td><td class='red'>$-3.29</td></tr>
+<tr class=''><td>95</td><td>198</td><td>19</td><td>2</td><td class='red'>$-3.18</td></tr>
+<tr class='current'><td>100</td><td>207</td><td>23</td><td>2</td><td class='red'>$-3.00</td></tr>
+</tbody></table>
+</div>
+<div class='coin-card'>
+<div class='coin-header'>
+  <div class='coin-name'>ETH</div>
+  <div class='stat'>324 fires · 30W/1L · total <span class='green'>$+0.62</span></div>
+</div>
+<div class='recommend'>Best cap: <strong>98s</strong> → $+0.25 (13W/1L on 172 fires)</div>
+<div class='recommend zero'>Max cap with ZERO losses: <strong>70s</strong></div>
+<div class='losses'>Losses (&gt;$0.10): (no losses > $0.10)</div>
+<div class='chart-wrap'><canvas id='c_ETH' data-series='[{"cap": 40, "n": 120, "w": 1, "l": 0, "pnl": 0.01}, {"cap": 41, "n": 120, "w": 1, "l": 0, "pnl": 0.01}, {"cap": 42, "n": 121, "w": 1, "l": 0, "pnl": 0.01}, {"cap": 43, "n": 121, "w": 1, "l": 0, "pnl": 0.01}, {"cap": 44, "n": 121, "w": 1, "l": 0, "pnl": 0.01}, {"cap": 45, "n": 122, "w": 1, "l": 0, "pnl": 0.01}, {"cap": 46, "n": 125, "w": 2, "l": 0, "pnl": 0.03}, {"cap": 47, "n": 125, "w": 2, "l": 0, "pnl": 0.03}, {"cap": 48, "n": 125, "w": 2, "l": 0, "pnl": 0.03}, {"cap": 49, "n": 125, "w": 2, "l": 0, "pnl": 0.03}, {"cap": 50, "n": 126, "w": 2, "l": 0, "pnl": 0.03}, {"cap": 51, "n": 127, "w": 2, "l": 0, "pnl": 0.03}, {"cap": 52, "n": 127, "w": 2, "l": 0, "pnl": 0.03}, {"cap": 53, "n": 128, "w": 2, "l": 0, "pnl": 0.03}, {"cap": 54, "n": 128, "w": 2, "l": 0, "pnl": 0.03}, {"cap": 55, "n": 130, "w": 3, "l": 0, "pnl": 0.05}, {"cap": 56, "n": 130, "w": 3, "l": 0, "pnl": 0.05}, {"cap": 57, "n": 130, "w": 3, "l": 0, "pnl": 0.05}, {"cap": 58, "n": 130, "w": 3, "l": 0, "pnl": 0.05}, {"cap": 59, "n": 130, "w": 3, "l": 0, "pnl": 0.05}, {"cap": 60, "n": 133, "w": 4, "l": 0, "pnl": 0.06}, {"cap": 61, "n": 133, "w": 4, "l": 0, "pnl": 0.06}, {"cap": 62, "n": 136, "w": 4, "l": 0, "pnl": 0.06}, {"cap": 63, "n": 137, "w": 4, "l": 0, "pnl": 0.06}, {"cap": 64, "n": 138, "w": 4, "l": 0, "pnl": 0.06}, {"cap": 65, "n": 138, "w": 4, "l": 0, "pnl": 0.06}, {"cap": 66, "n": 138, "w": 4, "l": 0, "pnl": 0.06}, {"cap": 67, "n": 140, "w": 5, "l": 0, "pnl": 0.1}, {"cap": 68, "n": 142, "w": 6, "l": 0, "pnl": 0.12}, {"cap": 69, "n": 142, "w": 6, "l": 0, "pnl": 0.12}, {"cap": 70, "n": 143, "w": 6, "l": 0, "pnl": 0.12}, {"cap": 71, "n": 144, "w": 6, "l": 1, "pnl": 0.09}, {"cap": 72, "n": 145, "w": 6, "l": 1, "pnl": 0.09}, {"cap": 73, "n": 146, "w": 7, "l": 1, "pnl": 0.1}, {"cap": 74, "n": 147, "w": 7, "l": 1, "pnl": 0.1}, {"cap": 75, "n": 151, "w": 8, "l": 1, "pnl": 0.14}, {"cap": 76, "n": 152, "w": 9, "l": 1, "pnl": 0.15}, {"cap": 77, "n": 152, "w": 9, "l": 1, "pnl": 0.15}, {"cap": 78, "n": 152, "w": 9, "l": 1, "pnl": 0.15}, {"cap": 79, "n": 152, "w": 9, "l": 1, "pnl": 0.15}, {"cap": 80, "n": 155, "w": 10, "l": 1, "pnl": 0.17}, {"cap": 81, "n": 155, "w": 10, "l": 1, "pnl": 0.17}, {"cap": 82, "n": 158, "w": 10, "l": 1, "pnl": 0.17}, {"cap": 83, "n": 160, "w": 10, "l": 1, "pnl": 0.17}, {"cap": 84, "n": 161, "w": 10, "l": 1, "pnl": 0.17}, {"cap": 85, "n": 161, "w": 10, "l": 1, "pnl": 0.17}, {"cap": 86, "n": 163, "w": 11, "l": 1, "pnl": 0.19}, {"cap": 87, "n": 163, "w": 11, "l": 1, "pnl": 0.19}, {"cap": 88, "n": 163, "w": 11, "l": 1, "pnl": 0.19}, {"cap": 89, "n": 163, "w": 11, "l": 1, "pnl": 0.19}, {"cap": 90, "n": 163, "w": 11, "l": 1, "pnl": 0.19}, {"cap": 91, "n": 163, "w": 11, "l": 1, "pnl": 0.19}, {"cap": 92, "n": 164, "w": 11, "l": 1, "pnl": 0.19}, {"cap": 93, "n": 165, "w": 11, "l": 1, "pnl": 0.19}, {"cap": 94, "n": 167, "w": 12, "l": 1, "pnl": 0.21}, {"cap": 95, "n": 167, "w": 12, "l": 1, "pnl": 0.21}, {"cap": 96, "n": 167, "w": 12, "l": 1, "pnl": 0.21}, {"cap": 97, "n": 169, "w": 12, "l": 1, "pnl": 0.21}, {"cap": 98, "n": 172, "w": 13, "l": 1, "pnl": 0.25}, {"cap": 99, "n": 172, "w": 13, "l": 1, "pnl": 0.25}, {"cap": 100, "n": 173, "w": 13, "l": 1, "pnl": 0.25}]'></canvas></div>
+<table><thead><tr><th>cap (s)</th><th>fires kept</th><th>W</th><th>L</th><th>pnl</th></tr></thead><tbody>
+<tr class=''><td>40</td><td>120</td><td>1</td><td>0</td><td class='green'>$+0.01</td></tr>
+<tr class=''><td>45</td><td>122</td><td>1</td><td>0</td><td class='green'>$+0.01</td></tr>
+<tr class=''><td>50</td><td>126</td><td>2</td><td>0</td><td class='green'>$+0.03</td></tr>
+<tr class=''><td>55</td><td>130</td><td>3</td><td>0</td><td class='green'>$+0.05</td></tr>
+<tr class=''><td>60</td><td>133</td><td>4</td><td>0</td><td class='green'>$+0.06</td></tr>
+<tr class=''><td>65</td><td>138</td><td>4</td><td>0</td><td class='green'>$+0.06</td></tr>
+<tr class=''><td>70</td><td>143</td><td>6</td><td>0</td><td class='green'>$+0.12</td></tr>
+<tr class=''><td>75</td><td>151</td><td>8</td><td>1</td><td class='green'>$+0.14</td></tr>
+<tr class=''><td>80</td><td>155</td><td>10</td><td>1</td><td class='green'>$+0.17</td></tr>
+<tr class=''><td>85</td><td>161</td><td>10</td><td>1</td><td class='green'>$+0.17</td></tr>
+<tr class=''><td>90</td><td>163</td><td>11</td><td>1</td><td class='green'>$+0.19</td></tr>
+<tr class=''><td>95</td><td>167</td><td>12</td><td>1</td><td class='green'>$+0.21</td></tr>
+<tr class='peak'><td>98</td><td>172</td><td>13</td><td>1</td><td class='green'>$+0.25</td></tr>
+<tr class='current'><td>100</td><td>173</td><td>13</td><td>1</td><td class='green'>$+0.25</td></tr>
+</tbody></table>
+</div>
+<div class='coin-card'>
+<div class='coin-header'>
+  <div class='coin-name'>SOL</div>
+  <div class='stat'>314 fires · 28W/2L · total <span class='red'>$-1.12</span></div>
+</div>
+<div class='recommend'>Best cap: <strong>93s</strong> → $+0.21 (14W/0L on 172 fires)</div>
+<div class='recommend zero'>Max cap with ZERO losses: <strong>99s</strong></div>
+<div class='losses'>Losses (&gt;$0.10): sl=100s $-1.63</div>
+<div class='chart-wrap'><canvas id='c_SOL' data-series='[{"cap": 40, "n": 116, "w": 4, "l": 0, "pnl": 0.07}, {"cap": 41, "n": 116, "w": 4, "l": 0, "pnl": 0.07}, {"cap": 42, "n": 116, "w": 4, "l": 0, "pnl": 0.07}, {"cap": 43, "n": 117, "w": 4, "l": 0, "pnl": 0.07}, {"cap": 44, "n": 117, "w": 4, "l": 0, "pnl": 0.07}, {"cap": 45, "n": 121, "w": 4, "l": 0, "pnl": 0.07}, {"cap": 46, "n": 125, "w": 5, "l": 0, "pnl": 0.08}, {"cap": 47, "n": 125, "w": 5, "l": 0, "pnl": 0.08}, {"cap": 48, "n": 125, "w": 5, "l": 0, "pnl": 0.08}, {"cap": 49, "n": 128, "w": 6, "l": 0, "pnl": 0.1}, {"cap": 50, "n": 130, "w": 6, "l": 0, "pnl": 0.1}, {"cap": 51, "n": 132, "w": 7, "l": 0, "pnl": 0.11}, {"cap": 52, "n": 133, "w": 7, "l": 0, "pnl": 0.11}, {"cap": 53, "n": 134, "w": 7, "l": 0, "pnl": 0.11}, {"cap": 54, "n": 136, "w": 8, "l": 0, "pnl": 0.13}, {"cap": 55, "n": 136, "w": 8, "l": 0, "pnl": 0.13}, {"cap": 56, "n": 136, "w": 8, "l": 0, "pnl": 0.13}, {"cap": 57, "n": 138, "w": 8, "l": 0, "pnl": 0.13}, {"cap": 58, "n": 140, "w": 8, "l": 0, "pnl": 0.13}, {"cap": 59, "n": 140, "w": 8, "l": 0, "pnl": 0.13}, {"cap": 60, "n": 140, "w": 8, "l": 0, "pnl": 0.13}, {"cap": 61, "n": 140, "w": 8, "l": 0, "pnl": 0.13}, {"cap": 62, "n": 141, "w": 8, "l": 0, "pnl": 0.13}, {"cap": 63, "n": 142, "w": 8, "l": 0, "pnl": 0.13}, {"cap": 64, "n": 145, "w": 9, "l": 0, "pnl": 0.16}, {"cap": 65, "n": 145, "w": 9, "l": 0, "pnl": 0.16}, {"cap": 66, "n": 145, "w": 9, "l": 0, "pnl": 0.16}, {"cap": 67, "n": 146, "w": 9, "l": 0, "pnl": 0.16}, {"cap": 68, "n": 146, "w": 9, "l": 0, "pnl": 0.16}, {"cap": 69, "n": 146, "w": 9, "l": 0, "pnl": 0.16}, {"cap": 70, "n": 146, "w": 9, "l": 0, "pnl": 0.16}, {"cap": 71, "n": 150, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 72, "n": 152, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 73, "n": 155, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 74, "n": 155, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 75, "n": 157, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 76, "n": 157, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 77, "n": 157, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 78, "n": 157, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 79, "n": 160, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 80, "n": 160, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 81, "n": 160, "w": 10, "l": 0, "pnl": 0.17}, {"cap": 82, "n": 162, "w": 11, "l": 0, "pnl": 0.17}, {"cap": 83, "n": 163, "w": 11, "l": 0, "pnl": 0.17}, {"cap": 84, "n": 163, "w": 11, "l": 0, "pnl": 0.17}, {"cap": 85, "n": 163, "w": 11, "l": 0, "pnl": 0.17}, {"cap": 86, "n": 163, "w": 11, "l": 0, "pnl": 0.17}, {"cap": 87, "n": 164, "w": 11, "l": 0, "pnl": 0.17}, {"cap": 88, "n": 164, "w": 11, "l": 0, "pnl": 0.17}, {"cap": 89, "n": 164, "w": 11, "l": 0, "pnl": 0.17}, {"cap": 90, "n": 164, "w": 11, "l": 0, "pnl": 0.17}, {"cap": 91, "n": 165, "w": 12, "l": 0, "pnl": 0.18}, {"cap": 92, "n": 168, "w": 13, "l": 0, "pnl": 0.2}, {"cap": 93, "n": 172, "w": 14, "l": 0, "pnl": 0.21}, {"cap": 94, "n": 173, "w": 14, "l": 0, "pnl": 0.21}, {"cap": 95, "n": 173, "w": 14, "l": 0, "pnl": 0.21}, {"cap": 96, "n": 173, "w": 14, "l": 0, "pnl": 0.21}, {"cap": 97, "n": 173, "w": 14, "l": 0, "pnl": 0.21}, {"cap": 98, "n": 173, "w": 14, "l": 0, "pnl": 0.21}, {"cap": 99, "n": 174, "w": 14, "l": 0, "pnl": 0.21}, {"cap": 100, "n": 176, "w": 14, "l": 1, "pnl": -1.42}]'></canvas></div>
+<table><thead><tr><th>cap (s)</th><th>fires kept</th><th>W</th><th>L</th><th>pnl</th></tr></thead><tbody>
+<tr class=''><td>40</td><td>116</td><td>4</td><td>0</td><td class='green'>$+0.07</td></tr>
+<tr class=''><td>45</td><td>121</td><td>4</td><td>0</td><td class='green'>$+0.07</td></tr>
+<tr class=''><td>50</td><td>130</td><td>6</td><td>0</td><td class='green'>$+0.10</td></tr>
+<tr class=''><td>55</td><td>136</td><td>8</td><td>0</td><td class='green'>$+0.13</td></tr>
+<tr class=''><td>60</td><td>140</td><td>8</td><td>0</td><td class='green'>$+0.13</td></tr>
+<tr class=''><td>65</td><td>145</td><td>9</td><td>0</td><td class='green'>$+0.16</td></tr>
+<tr class=''><td>70</td><td>146</td><td>9</td><td>0</td><td class='green'>$+0.16</td></tr>
+<tr class=''><td>75</td><td>157</td><td>10</td><td>0</td><td class='green'>$+0.17</td></tr>
+<tr class=''><td>80</td><td>160</td><td>10</td><td>0</td><td class='green'>$+0.17</td></tr>
+<tr class=''><td>85</td><td>163</td><td>11</td><td>0</td><td class='green'>$+0.17</td></tr>
+<tr class=''><td>90</td><td>164</td><td>11</td><td>0</td><td class='green'>$+0.17</td></tr>
+<tr class='peak'><td>93</td><td>172</td><td>14</td><td>0</td><td class='green'>$+0.21</td></tr>
+<tr class=''><td>95</td><td>173</td><td>14</td><td>0</td><td class='green'>$+0.21</td></tr>
+<tr class=''><td>99</td><td>174</td><td>14</td><td>0</td><td class='green'>$+0.21</td></tr>
+<tr class='current'><td>100</td><td>176</td><td>14</td><td>1</td><td class='red'>$-1.42</td></tr>
+</tbody></table>
+</div>
+<div class='coin-card'>
+<div class='coin-header'>
+  <div class='coin-name'>XRP</div>
+  <div class='stat'>73 fires · 46W/2L · total <span class='green'>$+1.46</span></div>
+</div>
+<div class='recommend'>Best cap: <strong>99s</strong> → $+1.07 (30W/1L on 50 fires)</div>
+<div class='recommend zero'>Max cap with ZERO losses: <strong>62s</strong></div>
+<div class='losses'>Losses (&gt;$0.10): (no losses > $0.10)</div>
+<div class='chart-wrap'><canvas id='c_XRP' data-series='[{"cap": 40, "n": 18, "w": 5, "l": 0, "pnl": 0.1}, {"cap": 41, "n": 18, "w": 5, "l": 0, "pnl": 0.1}, {"cap": 42, "n": 19, "w": 6, "l": 0, "pnl": 0.14}, {"cap": 43, "n": 20, "w": 6, "l": 0, "pnl": 0.14}, {"cap": 44, "n": 20, "w": 6, "l": 0, "pnl": 0.14}, {"cap": 45, "n": 20, "w": 6, "l": 0, "pnl": 0.14}, {"cap": 46, "n": 20, "w": 6, "l": 0, "pnl": 0.14}, {"cap": 47, "n": 20, "w": 6, "l": 0, "pnl": 0.14}, {"cap": 48, "n": 20, "w": 6, "l": 0, "pnl": 0.14}, {"cap": 49, "n": 20, "w": 6, "l": 0, "pnl": 0.14}, {"cap": 50, "n": 20, "w": 6, "l": 0, "pnl": 0.14}, {"cap": 51, "n": 21, "w": 7, "l": 0, "pnl": 0.21}, {"cap": 52, "n": 21, "w": 7, "l": 0, "pnl": 0.21}, {"cap": 53, "n": 21, "w": 7, "l": 0, "pnl": 0.21}, {"cap": 54, "n": 21, "w": 7, "l": 0, "pnl": 0.21}, {"cap": 55, "n": 21, "w": 7, "l": 0, "pnl": 0.21}, {"cap": 56, "n": 22, "w": 7, "l": 0, "pnl": 0.21}, {"cap": 57, "n": 22, "w": 7, "l": 0, "pnl": 0.21}, {"cap": 58, "n": 22, "w": 7, "l": 0, "pnl": 0.21}, {"cap": 59, "n": 22, "w": 7, "l": 0, "pnl": 0.21}, {"cap": 60, "n": 24, "w": 9, "l": 0, "pnl": 0.26}, {"cap": 61, "n": 24, "w": 9, "l": 0, "pnl": 0.26}, {"cap": 62, "n": 24, "w": 9, "l": 0, "pnl": 0.26}, {"cap": 63, "n": 25, "w": 9, "l": 1, "pnl": 0.21}, {"cap": 64, "n": 26, "w": 10, "l": 1, "pnl": 0.23}, {"cap": 65, "n": 26, "w": 10, "l": 1, "pnl": 0.23}, {"cap": 66, "n": 27, "w": 11, "l": 1, "pnl": 0.26}, {"cap": 67, "n": 27, "w": 11, "l": 1, "pnl": 0.26}, {"cap": 68, "n": 28, "w": 12, "l": 1, "pnl": 0.31}, {"cap": 69, "n": 28, "w": 12, "l": 1, "pnl": 0.31}, {"cap": 70, "n": 28, "w": 12, "l": 1, "pnl": 0.31}, {"cap": 71, "n": 31, "w": 15, "l": 1, "pnl": 0.42}, {"cap": 72, "n": 32, "w": 16, "l": 1, "pnl": 0.45}, {"cap": 73, "n": 33, "w": 17, "l": 1, "pnl": 0.48}, {"cap": 74, "n": 33, "w": 17, "l": 1, "pnl": 0.48}, {"cap": 75, "n": 34, "w": 18, "l": 1, "pnl": 0.51}, {"cap": 76, "n": 35, "w": 19, "l": 1, "pnl": 0.55}, {"cap": 77, "n": 35, "w": 19, "l": 1, "pnl": 0.55}, {"cap": 78, "n": 36, "w": 20, "l": 1, "pnl": 0.61}, {"cap": 79, "n": 36, "w": 20, "l": 1, "pnl": 0.61}, {"cap": 80, "n": 37, "w": 20, "l": 1, "pnl": 0.61}, {"cap": 81, "n": 37, "w": 20, "l": 1, "pnl": 0.61}, {"cap": 82, "n": 37, "w": 20, "l": 1, "pnl": 0.61}, {"cap": 83, "n": 38, "w": 21, "l": 1, "pnl": 0.63}, {"cap": 84, "n": 40, "w": 22, "l": 1, "pnl": 0.66}, {"cap": 85, "n": 41, "w": 23, "l": 1, "pnl": 0.72}, {"cap": 86, "n": 42, "w": 23, "l": 1, "pnl": 0.72}, {"cap": 87, "n": 44, "w": 25, "l": 1, "pnl": 0.8}, {"cap": 88, "n": 44, "w": 25, "l": 1, "pnl": 0.8}, {"cap": 89, "n": 44, "w": 25, "l": 1, "pnl": 0.8}, {"cap": 90, "n": 44, "w": 25, "l": 1, "pnl": 0.8}, {"cap": 91, "n": 46, "w": 27, "l": 1, "pnl": 0.9}, {"cap": 92, "n": 46, "w": 27, "l": 1, "pnl": 0.9}, {"cap": 93, "n": 48, "w": 28, "l": 1, "pnl": 0.93}, {"cap": 94, "n": 48, "w": 28, "l": 1, "pnl": 0.93}, {"cap": 95, "n": 49, "w": 29, "l": 1, "pnl": 1.0}, {"cap": 96, "n": 49, "w": 29, "l": 1, "pnl": 1.0}, {"cap": 97, "n": 49, "w": 29, "l": 1, "pnl": 1.0}, {"cap": 98, "n": 49, "w": 29, "l": 1, "pnl": 1.0}, {"cap": 99, "n": 50, "w": 30, "l": 1, "pnl": 1.07}, {"cap": 100, "n": 50, "w": 30, "l": 1, "pnl": 1.07}]'></canvas></div>
+<table><thead><tr><th>cap (s)</th><th>fires kept</th><th>W</th><th>L</th><th>pnl</th></tr></thead><tbody>
+<tr class=''><td>40</td><td>18</td><td>5</td><td>0</td><td class='green'>$+0.10</td></tr>
+<tr class=''><td>45</td><td>20</td><td>6</td><td>0</td><td class='green'>$+0.14</td></tr>
+<tr class=''><td>50</td><td>20</td><td>6</td><td>0</td><td class='green'>$+0.14</td></tr>
+<tr class=''><td>55</td><td>21</td><td>7</td><td>0</td><td class='green'>$+0.21</td></tr>
+<tr class=''><td>60</td><td>24</td><td>9</td><td>0</td><td class='green'>$+0.26</td></tr>
+<tr class=''><td>62</td><td>24</td><td>9</td><td>0</td><td class='green'>$+0.26</td></tr>
+<tr class=''><td>65</td><td>26</td><td>10</td><td>1</td><td class='green'>$+0.23</td></tr>
+<tr class=''><td>70</td><td>28</td><td>12</td><td>1</td><td class='green'>$+0.31</td></tr>
+<tr class=''><td>75</td><td>34</td><td>18</td><td>1</td><td class='green'>$+0.51</td></tr>
+<tr class=''><td>80</td><td>37</td><td>20</td><td>1</td><td class='green'>$+0.61</td></tr>
+<tr class=''><td>85</td><td>41</td><td>23</td><td>1</td><td class='green'>$+0.72</td></tr>
+<tr class=''><td>90</td><td>44</td><td>25</td><td>1</td><td class='green'>$+0.80</td></tr>
+<tr class=''><td>95</td><td>49</td><td>29</td><td>1</td><td class='green'>$+1.00</td></tr>
+<tr class='peak'><td>99</td><td>50</td><td>30</td><td>1</td><td class='green'>$+1.07</td></tr>
+<tr class='current'><td>100</td><td>50</td><td>30</td><td>1</td><td class='green'>$+1.07</td></tr>
+</tbody></table>
+</div>
+<div class='coin-card'>
+<div class='coin-header'>
+  <div class='coin-name'>DOGE</div>
+  <div class='stat'>70 fires · 39W/1L · total <span class='green'>$+3.53</span></div>
+</div>
+<div class='recommend'>Best cap: <strong>100s</strong> → $+2.98 (26W/0L on 51 fires)</div>
+<div class='recommend zero'>Max cap with ZERO losses: <strong>100s</strong></div>
+<div class='losses'>Losses (&gt;$0.10): (no losses > $0.10)</div>
+<div class='chart-wrap'><canvas id='c_DOGE' data-series='[{"cap": 40, "n": 22, "w": 3, "l": 0, "pnl": 0.08}, {"cap": 41, "n": 22, "w": 3, "l": 0, "pnl": 0.08}, {"cap": 42, "n": 22, "w": 3, "l": 0, "pnl": 0.08}, {"cap": 43, "n": 22, "w": 3, "l": 0, "pnl": 0.08}, {"cap": 44, "n": 25, "w": 4, "l": 0, "pnl": 0.11}, {"cap": 45, "n": 25, "w": 4, "l": 0, "pnl": 0.11}, {"cap": 46, "n": 26, "w": 5, "l": 0, "pnl": 0.15}, {"cap": 47, "n": 26, "w": 5, "l": 0, "pnl": 0.15}, {"cap": 48, "n": 26, "w": 5, "l": 0, "pnl": 0.15}, {"cap": 49, "n": 26, "w": 5, "l": 0, "pnl": 0.15}, {"cap": 50, "n": 26, "w": 5, "l": 0, "pnl": 0.15}, {"cap": 51, "n": 27, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 52, "n": 27, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 53, "n": 27, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 54, "n": 27, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 55, "n": 27, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 56, "n": 27, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 57, "n": 27, "w": 6, "l": 0, "pnl": 0.19}, {"cap": 58, "n": 28, "w": 7, "l": 0, "pnl": 0.23}, {"cap": 59, "n": 28, "w": 7, "l": 0, "pnl": 0.23}, {"cap": 60, "n": 28, "w": 7, "l": 0, "pnl": 0.23}, {"cap": 61, "n": 30, "w": 9, "l": 0, "pnl": 0.88}, {"cap": 62, "n": 31, "w": 10, "l": 0, "pnl": 0.91}, {"cap": 63, "n": 31, "w": 10, "l": 0, "pnl": 0.91}, {"cap": 64, "n": 31, "w": 10, "l": 0, "pnl": 0.91}, {"cap": 65, "n": 31, "w": 10, "l": 0, "pnl": 0.91}, {"cap": 66, "n": 32, "w": 11, "l": 0, "pnl": 1.07}, {"cap": 67, "n": 32, "w": 11, "l": 0, "pnl": 1.07}, {"cap": 68, "n": 34, "w": 13, "l": 0, "pnl": 1.16}, {"cap": 69, "n": 34, "w": 13, "l": 0, "pnl": 1.16}, {"cap": 70, "n": 34, "w": 13, "l": 0, "pnl": 1.16}, {"cap": 71, "n": 34, "w": 13, "l": 0, "pnl": 1.16}, {"cap": 72, "n": 37, "w": 15, "l": 0, "pnl": 2.28}, {"cap": 73, "n": 37, "w": 15, "l": 0, "pnl": 2.28}, {"cap": 74, "n": 37, "w": 15, "l": 0, "pnl": 2.28}, {"cap": 75, "n": 37, "w": 15, "l": 0, "pnl": 2.28}, {"cap": 76, "n": 40, "w": 16, "l": 0, "pnl": 2.31}, {"cap": 77, "n": 40, "w": 16, "l": 0, "pnl": 2.31}, {"cap": 78, "n": 40, "w": 16, "l": 0, "pnl": 2.31}, {"cap": 79, "n": 40, "w": 16, "l": 0, "pnl": 2.31}, {"cap": 80, "n": 40, "w": 16, "l": 0, "pnl": 2.31}, {"cap": 81, "n": 41, "w": 17, "l": 0, "pnl": 2.53}, {"cap": 82, "n": 42, "w": 18, "l": 0, "pnl": 2.61}, {"cap": 83, "n": 42, "w": 18, "l": 0, "pnl": 2.61}, {"cap": 84, "n": 44, "w": 20, "l": 0, "pnl": 2.68}, {"cap": 85, "n": 45, "w": 21, "l": 0, "pnl": 2.71}, {"cap": 86, "n": 45, "w": 21, "l": 0, "pnl": 2.71}, {"cap": 87, "n": 45, "w": 21, "l": 0, "pnl": 2.71}, {"cap": 88, "n": 45, "w": 21, "l": 0, "pnl": 2.71}, {"cap": 89, "n": 45, "w": 21, "l": 0, "pnl": 2.71}, {"cap": 90, "n": 45, "w": 21, "l": 0, "pnl": 2.71}, {"cap": 91, "n": 45, "w": 21, "l": 0, "pnl": 2.71}, {"cap": 92, "n": 46, "w": 22, "l": 0, "pnl": 2.75}, {"cap": 93, "n": 47, "w": 23, "l": 0, "pnl": 2.83}, {"cap": 94, "n": 47, "w": 23, "l": 0, "pnl": 2.83}, {"cap": 95, "n": 47, "w": 23, "l": 0, "pnl": 2.83}, {"cap": 96, "n": 47, "w": 23, "l": 0, "pnl": 2.83}, {"cap": 97, "n": 48, "w": 23, "l": 0, "pnl": 2.83}, {"cap": 98, "n": 50, "w": 25, "l": 0, "pnl": 2.95}, {"cap": 99, "n": 50, "w": 25, "l": 0, "pnl": 2.95}, {"cap": 100, "n": 51, "w": 26, "l": 0, "pnl": 2.98}]'></canvas></div>
+<table><thead><tr><th>cap (s)</th><th>fires kept</th><th>W</th><th>L</th><th>pnl</th></tr></thead><tbody>
+<tr class=''><td>40</td><td>22</td><td>3</td><td>0</td><td class='green'>$+0.08</td></tr>
+<tr class=''><td>45</td><td>25</td><td>4</td><td>0</td><td class='green'>$+0.11</td></tr>
+<tr class=''><td>50</td><td>26</td><td>5</td><td>0</td><td class='green'>$+0.15</td></tr>
+<tr class=''><td>55</td><td>27</td><td>6</td><td>0</td><td class='green'>$+0.19</td></tr>
+<tr class=''><td>60</td><td>28</td><td>7</td><td>0</td><td class='green'>$+0.23</td></tr>
+<tr class=''><td>65</td><td>31</td><td>10</td><td>0</td><td class='green'>$+0.91</td></tr>
+<tr class=''><td>70</td><td>34</td><td>13</td><td>0</td><td class='green'>$+1.16</td></tr>
+<tr class=''><td>75</td><td>37</td><td>15</td><td>0</td><td class='green'>$+2.28</td></tr>
+<tr class=''><td>80</td><td>40</td><td>16</td><td>0</td><td class='green'>$+2.31</td></tr>
+<tr class=''><td>85</td><td>45</td><td>21</td><td>0</td><td class='green'>$+2.71</td></tr>
+<tr class=''><td>90</td><td>45</td><td>21</td><td>0</td><td class='green'>$+2.71</td></tr>
+<tr class=''><td>95</td><td>47</td><td>23</td><td>0</td><td class='green'>$+2.83</td></tr>
+<tr class='peak'><td>100</td><td>51</td><td>26</td><td>0</td><td class='green'>$+2.98</td></tr>
+</tbody></table>
+</div>
+<div class='coin-card'>
+<div class='coin-header'>
+  <div class='coin-name'>BNB</div>
+  <div class='stat'>43 fires · 26W/1L · total <span class='red'>$-1.34</span></div>
+</div>
+<div class='recommend'>Best cap: <strong>100s</strong> → $+0.39 (15W/0L on 23 fires)</div>
+<div class='recommend zero'>Max cap with ZERO losses: <strong>100s</strong></div>
+<div class='losses'>Losses (&gt;$0.10): sl=121s $-1.98</div>
+<div class='chart-wrap'><canvas id='c_BNB' data-series='[{"cap": 40, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 41, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 42, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 43, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 44, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 45, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 46, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 47, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 48, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 49, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 50, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 51, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 52, "n": 6, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 53, "n": 7, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 54, "n": 7, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 55, "n": 7, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 56, "n": 8, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 57, "n": 8, "w": 1, "l": 0, "pnl": 0.04}, {"cap": 58, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 59, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 60, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 61, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 62, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 63, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 64, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 65, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 66, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 67, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 68, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 69, "n": 9, "w": 2, "l": 0, "pnl": 0.06}, {"cap": 70, "n": 10, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 71, "n": 10, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 72, "n": 10, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 73, "n": 11, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 74, "n": 11, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 75, "n": 11, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 76, "n": 11, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 77, "n": 11, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 78, "n": 11, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 79, "n": 11, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 80, "n": 11, "w": 3, "l": 0, "pnl": 0.1}, {"cap": 81, "n": 12, "w": 4, "l": 0, "pnl": 0.11}, {"cap": 82, "n": 13, "w": 5, "l": 0, "pnl": 0.13}, {"cap": 83, "n": 14, "w": 6, "l": 0, "pnl": 0.15}, {"cap": 84, "n": 14, "w": 6, "l": 0, "pnl": 0.15}, {"cap": 85, "n": 15, "w": 7, "l": 0, "pnl": 0.18}, {"cap": 86, "n": 17, "w": 9, "l": 0, "pnl": 0.22}, {"cap": 87, "n": 17, "w": 9, "l": 0, "pnl": 0.22}, {"cap": 88, "n": 17, "w": 9, "l": 0, "pnl": 0.22}, {"cap": 89, "n": 17, "w": 9, "l": 0, "pnl": 0.22}, {"cap": 90, "n": 17, "w": 9, "l": 0, "pnl": 0.22}, {"cap": 91, "n": 18, "w": 10, "l": 0, "pnl": 0.23}, {"cap": 92, "n": 18, "w": 10, "l": 0, "pnl": 0.23}, {"cap": 93, "n": 18, "w": 10, "l": 0, "pnl": 0.23}, {"cap": 94, "n": 18, "w": 10, "l": 0, "pnl": 0.23}, {"cap": 95, "n": 18, "w": 10, "l": 0, "pnl": 0.23}, {"cap": 96, "n": 18, "w": 10, "l": 0, "pnl": 0.23}, {"cap": 97, "n": 20, "w": 12, "l": 0, "pnl": 0.3}, {"cap": 98, "n": 21, "w": 13, "l": 0, "pnl": 0.33}, {"cap": 99, "n": 21, "w": 13, "l": 0, "pnl": 0.33}, {"cap": 100, "n": 23, "w": 15, "l": 0, "pnl": 0.39}]'></canvas></div>
+<table><thead><tr><th>cap (s)</th><th>fires kept</th><th>W</th><th>L</th><th>pnl</th></tr></thead><tbody>
+<tr class=''><td>40</td><td>6</td><td>1</td><td>0</td><td class='green'>$+0.04</td></tr>
+<tr class=''><td>45</td><td>6</td><td>1</td><td>0</td><td class='green'>$+0.04</td></tr>
+<tr class=''><td>50</td><td>6</td><td>1</td><td>0</td><td class='green'>$+0.04</td></tr>
+<tr class=''><td>55</td><td>7</td><td>1</td><td>0</td><td class='green'>$+0.04</td></tr>
+<tr class=''><td>60</td><td>9</td><td>2</td><td>0</td><td class='green'>$+0.06</td></tr>
+<tr class=''><td>65</td><td>9</td><td>2</td><td>0</td><td class='green'>$+0.06</td></tr>
+<tr class=''><td>70</td><td>10</td><td>3</td><td>0</td><td class='green'>$+0.10</td></tr>
+<tr class=''><td>75</td><td>11</td><td>3</td><td>0</td><td class='green'>$+0.10</td></tr>
+<tr class=''><td>80</td><td>11</td><td>3</td><td>0</td><td class='green'>$+0.10</td></tr>
+<tr class=''><td>85</td><td>15</td><td>7</td><td>0</td><td class='green'>$+0.18</td></tr>
+<tr class=''><td>90</td><td>17</td><td>9</td><td>0</td><td class='green'>$+0.22</td></tr>
+<tr class=''><td>95</td><td>18</td><td>10</td><td>0</td><td class='green'>$+0.23</td></tr>
+<tr class='peak'><td>100</td><td>23</td><td>15</td><td>0</td><td class='green'>$+0.39</td></tr>
+</tbody></table>
+</div>
+<div class='coin-card'>
+<div class='coin-header'>
+  <div class='coin-name'>HYPE</div>
+  <div class='stat'>107 fires · 58W/2L · total <span class='green'>$+3.45</span></div>
+</div>
+<div class='recommend'>Best cap: <strong>90s</strong> → $+2.67 (36W/0L on 77 fires)</div>
+<div class='recommend zero'>Max cap with ZERO losses: <strong>92s</strong></div>
+<div class='losses'>Losses (&gt;$0.10): sl=93s $-0.91 · sl=101s $-0.15</div>
+<div class='chart-wrap'><canvas id='c_HYPE' data-series='[{"cap": 40, "n": 51, "w": 14, "l": 0, "pnl": 0.52}, {"cap": 41, "n": 51, "w": 14, "l": 0, "pnl": 0.52}, {"cap": 42, "n": 53, "w": 16, "l": 0, "pnl": 0.71}, {"cap": 43, "n": 53, "w": 16, "l": 0, "pnl": 0.71}, {"cap": 44, "n": 55, "w": 18, "l": 0, "pnl": 0.78}, {"cap": 45, "n": 56, "w": 18, "l": 0, "pnl": 0.78}, {"cap": 46, "n": 58, "w": 19, "l": 0, "pnl": 0.82}, {"cap": 47, "n": 59, "w": 20, "l": 0, "pnl": 1.19}, {"cap": 48, "n": 60, "w": 21, "l": 0, "pnl": 1.23}, {"cap": 49, "n": 60, "w": 21, "l": 0, "pnl": 1.23}, {"cap": 50, "n": 60, "w": 21, "l": 0, "pnl": 1.23}, {"cap": 51, "n": 61, "w": 22, "l": 0, "pnl": 1.3}, {"cap": 52, "n": 61, "w": 22, "l": 0, "pnl": 1.3}, {"cap": 53, "n": 61, "w": 22, "l": 0, "pnl": 1.3}, {"cap": 54, "n": 61, "w": 22, "l": 0, "pnl": 1.3}, {"cap": 55, "n": 63, "w": 23, "l": 0, "pnl": 1.33}, {"cap": 56, "n": 64, "w": 23, "l": 0, "pnl": 1.33}, {"cap": 57, "n": 64, "w": 23, "l": 0, "pnl": 1.33}, {"cap": 58, "n": 64, "w": 23, "l": 0, "pnl": 1.33}, {"cap": 59, "n": 64, "w": 23, "l": 0, "pnl": 1.33}, {"cap": 60, "n": 64, "w": 23, "l": 0, "pnl": 1.33}, {"cap": 61, "n": 65, "w": 24, "l": 0, "pnl": 1.34}, {"cap": 62, "n": 65, "w": 24, "l": 0, "pnl": 1.34}, {"cap": 63, "n": 65, "w": 24, "l": 0, "pnl": 1.34}, {"cap": 64, "n": 65, "w": 24, "l": 0, "pnl": 1.34}, {"cap": 65, "n": 65, "w": 24, "l": 0, "pnl": 1.34}, {"cap": 66, "n": 66, "w": 25, "l": 0, "pnl": 1.37}, {"cap": 67, "n": 66, "w": 25, "l": 0, "pnl": 1.37}, {"cap": 68, "n": 66, "w": 25, "l": 0, "pnl": 1.37}, {"cap": 69, "n": 66, "w": 25, "l": 0, "pnl": 1.37}, {"cap": 70, "n": 66, "w": 25, "l": 0, "pnl": 1.37}, {"cap": 71, "n": 66, "w": 25, "l": 0, "pnl": 1.37}, {"cap": 72, "n": 66, "w": 25, "l": 0, "pnl": 1.37}, {"cap": 73, "n": 66, "w": 25, "l": 0, "pnl": 1.37}, {"cap": 74, "n": 69, "w": 28, "l": 0, "pnl": 1.84}, {"cap": 75, "n": 69, "w": 28, "l": 0, "pnl": 1.84}, {"cap": 76, "n": 69, "w": 28, "l": 0, "pnl": 1.84}, {"cap": 77, "n": 71, "w": 30, "l": 0, "pnl": 1.97}, {"cap": 78, "n": 71, "w": 30, "l": 0, "pnl": 1.97}, {"cap": 79, "n": 71, "w": 30, "l": 0, "pnl": 1.97}, {"cap": 80, "n": 72, "w": 31, "l": 0, "pnl": 2.09}, {"cap": 81, "n": 72, "w": 31, "l": 0, "pnl": 2.09}, {"cap": 82, "n": 72, "w": 31, "l": 0, "pnl": 2.09}, {"cap": 83, "n": 72, "w": 31, "l": 0, "pnl": 2.09}, {"cap": 84, "n": 72, "w": 31, "l": 0, "pnl": 2.09}, {"cap": 85, "n": 74, "w": 33, "l": 0, "pnl": 2.2}, {"cap": 86, "n": 74, "w": 33, "l": 0, "pnl": 2.2}, {"cap": 87, "n": 75, "w": 34, "l": 0, "pnl": 2.51}, {"cap": 88, "n": 75, "w": 34, "l": 0, "pnl": 2.51}, {"cap": 89, "n": 76, "w": 35, "l": 0, "pnl": 2.58}, {"cap": 90, "n": 77, "w": 36, "l": 0, "pnl": 2.67}, {"cap": 91, "n": 78, "w": 36, "l": 0, "pnl": 2.67}, {"cap": 92, "n": 78, "w": 36, "l": 0, "pnl": 2.67}, {"cap": 93, "n": 81, "w": 38, "l": 1, "pnl": 2.03}, {"cap": 94, "n": 81, "w": 38, "l": 1, "pnl": 2.03}, {"cap": 95, "n": 81, "w": 38, "l": 1, "pnl": 2.03}, {"cap": 96, "n": 82, "w": 38, "l": 1, "pnl": 2.03}, {"cap": 97, "n": 82, "w": 38, "l": 1, "pnl": 2.03}, {"cap": 98, "n": 82, "w": 38, "l": 1, "pnl": 2.03}, {"cap": 99, "n": 82, "w": 38, "l": 1, "pnl": 2.03}, {"cap": 100, "n": 83, "w": 39, "l": 1, "pnl": 2.07}]'></canvas></div>
+<table><thead><tr><th>cap (s)</th><th>fires kept</th><th>W</th><th>L</th><th>pnl</th></tr></thead><tbody>
+<tr class=''><td>40</td><td>51</td><td>14</td><td>0</td><td class='green'>$+0.52</td></tr>
+<tr class=''><td>45</td><td>56</td><td>18</td><td>0</td><td class='green'>$+0.78</td></tr>
+<tr class=''><td>50</td><td>60</td><td>21</td><td>0</td><td class='green'>$+1.23</td></tr>
+<tr class=''><td>55</td><td>63</td><td>23</td><td>0</td><td class='green'>$+1.33</td></tr>
+<tr class=''><td>60</td><td>64</td><td>23</td><td>0</td><td class='green'>$+1.33</td></tr>
+<tr class=''><td>65</td><td>65</td><td>24</td><td>0</td><td class='green'>$+1.34</td></tr>
+<tr class=''><td>70</td><td>66</td><td>25</td><td>0</td><td class='green'>$+1.37</td></tr>
+<tr class=''><td>75</td><td>69</td><td>28</td><td>0</td><td class='green'>$+1.84</td></tr>
+<tr class=''><td>80</td><td>72</td><td>31</td><td>0</td><td class='green'>$+2.09</td></tr>
+<tr class=''><td>85</td><td>74</td><td>33</td><td>0</td><td class='green'>$+2.20</td></tr>
+<tr class='peak'><td>90</td><td>77</td><td>36</td><td>0</td><td class='green'>$+2.67</td></tr>
+<tr class=''><td>92</td><td>78</td><td>36</td><td>0</td><td class='green'>$+2.67</td></tr>
+<tr class=''><td>95</td><td>81</td><td>38</td><td>1</td><td class='green'>$+2.03</td></tr>
+<tr class='current'><td>100</td><td>83</td><td>39</td><td>1</td><td class='green'>$+2.07</td></tr>
+</tbody></table>
+</div>
+<div class='legend'>
+Methodology: fires sourced from <code>orders</code> table where <code>strategy LIKE 'pattern_l%'</code> and <code>live_order_id</code> is set.
+sl computed from ticker close time (ET, parsed from ticker name) minus <code>ts_placed</code> (UTC unix).
+pnl = sum of <code>pnl_usd</code> for kept fires (cap inclusive).<br>
+Best cap = sl value that maximizes pnl (ties broken to smaller cap = more conservative).
+Zero-loss cap = largest sl where no fire has pnl &lt; 0.
+</div>
+<script>
+function draw(canvas){
+  var s = JSON.parse(canvas.dataset.series);
+  var w = canvas.parentNode.clientWidth, h = 140;
+  canvas.width = w; canvas.height = h;
+  var ctx = canvas.getContext('2d');
+  var pnls = s.map(function(r){return r.pnl;});
+  var mn = Math.min.apply(null, pnls), mx = Math.max.apply(null, pnls);
+  if (mn === mx) { mn -= 0.5; mx += 0.5; }
+  var pad = 18;
+  function x(i){ return pad + i*(w-2*pad)/(s.length-1); }
+  function y(v){ return h-pad - (v-mn)*(h-2*pad)/(mx-mn); }
+  // Axes
+  ctx.strokeStyle='#30363d'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(pad, h-pad); ctx.lineTo(w-pad, h-pad); ctx.stroke();
+  // Zero line if in range
+  if (mn < 0 && mx > 0){
+    ctx.strokeStyle='#484f58'; ctx.setLineDash([3,3]);
+    ctx.beginPath(); ctx.moveTo(pad, y(0)); ctx.lineTo(w-pad, y(0)); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  // Line
+  ctx.strokeStyle='#58a6ff'; ctx.lineWidth=2;
+  ctx.beginPath();
+  s.forEach(function(r,i){
+    if (i===0) ctx.moveTo(x(i), y(r.pnl));
+    else ctx.lineTo(x(i), y(r.pnl));
+  });
+  ctx.stroke();
+  // Dots: red where loss appears
+  s.forEach(function(r,i){
+    var color = r.l>0 ? '#f85149' : '#3fb950';
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x(i), y(r.pnl), 2, 0, Math.PI*2); ctx.fill();
+  });
+  // Y labels
+  ctx.fillStyle='#8b949e'; ctx.font='10px monospace';
+  ctx.fillText('$'+mx.toFixed(2), 2, 12);
+  ctx.fillText('$'+mn.toFixed(2), 2, h-pad+2);
+  // X labels
+  ctx.fillText('40', x(0)-6, h-4);
+  ctx.fillText('100', x(s.length-1)-10, h-4);
+}
+document.querySelectorAll('canvas').forEach(draw);
+window.addEventListener('resize', function(){ document.querySelectorAll('canvas').forEach(draw); });
+</script>
+</body></html>

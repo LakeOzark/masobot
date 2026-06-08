@@ -1,0 +1,18 @@
+{
+  "tp": 365,
+  "fp": 7,
+  "fn": 1350,
+  "tn": 147,
+  "errors": 0,
+  "precision": 0.9811827956989247,
+  "recall": 0.21282798833819241,
+  "f1": 0.3497843794920939,
+  "fires": 372,
+  "fire_rate": 0.19903691813804172,
+  "hit_rate_when_fire": 0.9811827956989247,
+  "candidate_name": "combined",
+  "candidate_version": 1,
+  "dataset_n": 1869,
+  "dataset_pos": 1715,
+  "dataset_neg": 154
+}

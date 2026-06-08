@@ -1,0 +1,1 @@
+{"name": "combined", "version": 1, "rules": ["delta >= 5", "delta <= 500", "price >= 0.001", "price <= 0.05", "sl >= 1", "sl <= 120", "(side=='no' and yb<=0.10) or (side=='yes' and yb>=0.90)", "depth_60s < 100", "prior_delta_same_level <= -delta * 0.3"]}

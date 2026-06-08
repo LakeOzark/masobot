@@ -1,0 +1,18 @@
+{
+  "tp": 640,
+  "fp": 20,
+  "fn": 1075,
+  "tn": 134,
+  "errors": 0,
+  "precision": 0.9696969696969697,
+  "recall": 0.37317784256559766,
+  "f1": 0.5389473684210526,
+  "fires": 660,
+  "fire_rate": 0.35313001605136435,
+  "hit_rate_when_fire": 0.9696969696969697,
+  "candidate_name": "low_depth",
+  "candidate_version": 1,
+  "dataset_n": 1869,
+  "dataset_pos": 1715,
+  "dataset_neg": 154
+}

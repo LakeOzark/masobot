@@ -1,0 +1,18 @@
+{
+  "tp": 278,
+  "fp": 10,
+  "fn": 1437,
+  "tn": 144,
+  "errors": 0,
+  "precision": 0.9652777777777778,
+  "recall": 0.1620991253644315,
+  "f1": 0.2775836245631552,
+  "fires": 288,
+  "fire_rate": 0.15409309791332262,
+  "hit_rate_when_fire": 0.9652777777777778,
+  "candidate_name": "churn_filtered_ask_v2",
+  "candidate_version": 2,
+  "dataset_n": 1869,
+  "dataset_pos": 1715,
+  "dataset_neg": 154
+}
